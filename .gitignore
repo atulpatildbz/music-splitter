@@ -1,0 +1,12 @@
+.venv/
+output/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Audio files - large binaries, keep out of git
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg
