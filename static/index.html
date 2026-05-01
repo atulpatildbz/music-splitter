@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>music_splitter</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">music_splitter</span>
+    </div>
+    <div class="brand-sub">vocal &amp; instrument separation · localhost</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>New separation</h2>
+      <form id="upload-form" class="upload-form">
+        <label class="file-picker">
+          <input type="file" id="file" accept="audio/*" required>
+          <span class="file-picker-label">Choose audio file…</span>
+          <span id="file-name" class="file-name"></span>
+        </label>
+        <div class="form-row">
+          <label class="field">
+            <span>Model</span>
+            <select id="model"></select>
+          </label>
+          <label class="field checkbox">
+            <input type="checkbox" id="two-stems">
+            <span>Two stems only (vocals + instrumental)</span>
+          </label>
+          <button type="submit" class="primary">Split</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Library</h2>
+      <div id="jobs-list" class="jobs-list">
+        <div class="empty">No separations yet — upload a track above.</div>
+      </div>
+    </section>
+
+    <section id="player" class="card player hidden">
+      <div class="player-header">
+        <div>
+          <div id="player-title" class="player-title"></div>
+          <div id="player-meta" class="player-meta"></div>
+        </div>
+        <div class="player-time">
+          <span id="current-time">0:00</span>
+          <span class="time-sep">/</span>
+          <span id="total-time">0:00</span>
+        </div>
+      </div>
+
+      <div id="tracks" class="tracks"></div>
+
+      <div class="transport">
+        <button id="rewind-btn" class="ghost" title="Rewind">⏮</button>
+        <button id="play-btn" class="play" title="Play/Pause">▶</button>
+        <div class="transport-spacer"></div>
+        <div class="hint">Click any waveform to seek · drag sliders to mix</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
