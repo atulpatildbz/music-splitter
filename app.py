@@ -25,7 +25,49 @@ OUTPUT_DIR = ROOT / "output"
 STATIC_DIR = ROOT / "static"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-AVAILABLE_MODELS = ["htdemucs", "htdemucs_ft", "htdemucs_6s", "mdx_extra", "mdx_extra_q"]
+MODELS_INFO = [
+    {
+        "name": "htdemucs",
+        "stems": 4,
+        "speed": 4,
+        "quality": 4,
+        "summary": "Best balance of speed and quality. Recommended default.",
+        "description": "Hybrid Transformer Demucs. 4 stems: vocals, drums, bass, other. ~45s on M-series MPS for a 4-min track.",
+    },
+    {
+        "name": "htdemucs_ft",
+        "stems": 4,
+        "speed": 1,
+        "quality": 5,
+        "summary": "Highest quality, ~4x slower.",
+        "description": "Fine-tuned htdemucs — runs 4 specialized models (one per stem). Cleaner vocals and bass separation, but takes ~3-4 min for a 4-min track on MPS.",
+    },
+    {
+        "name": "htdemucs_6s",
+        "stems": 6,
+        "speed": 4,
+        "quality": 3,
+        "summary": "6 stems (adds piano + guitar). Experimental.",
+        "description": "Same speed as htdemucs but outputs 6 stems: vocals, drums, bass, other, piano, guitar. Piano/guitar quality is hit-or-miss on tracks where they aren't prominent.",
+    },
+    {
+        "name": "mdx_extra",
+        "stems": 4,
+        "speed": 3,
+        "quality": 4,
+        "summary": "Pre-transformer model. Winner of MDX Challenge 2021.",
+        "description": "Hybrid Demucs v3. Slightly different artefact profile than htdemucs — sometimes preferred for bass-heavy or electronic tracks. ~1.5x slower than htdemucs.",
+    },
+    {
+        "name": "mdx_extra_q",
+        "stems": 4,
+        "speed": 3,
+        "quality": 3,
+        "summary": "Quantized mdx_extra. Smaller download, lower memory.",
+        "description": "Quantized version of mdx_extra (~120 MB vs ~300 MB) with a small quality cost. Good for low-RAM machines.",
+    },
+]
+AVAILABLE_MODELS = [m["name"] for m in MODELS_INFO]
 
 app = FastAPI(title="music_splitter")
 
@@ -84,8 +126,8 @@ def _run_job(job_id: str, input_path: Path, job_dir: Path, model: str, two_stems
 
 
 @app.get("/api/models")
-def list_models() -> dict[str, list[str]]:
-    return {"models": AVAILABLE_MODELS}
+def list_models() -> dict[str, list[dict[str, Any]]]:
+    return {"models": MODELS_INFO}
 
 
 @app.post("/api/jobs")

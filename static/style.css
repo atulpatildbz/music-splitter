@@ -188,6 +188,75 @@ button.primary:hover { background: var(--accent-hover); }
 button.primary:active { transform: translateY(1px); }
 button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
 
+.model-info {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.model-info:empty { display: none; }
+
+.model-info-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.model-info-meter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.meter-label {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.meter-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.dot.on {
+  background: var(--accent-hover);
+}
+
+.model-info-stems {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 3px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.model-info-summary {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.model-info-desc {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .jobs-list {
   display: flex;
   flex-direction: column;

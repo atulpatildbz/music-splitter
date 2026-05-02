@@ -64,16 +64,55 @@ async function api(path, opts = {}) {
   return res.json();
 }
 
+let MODELS_BY_NAME = {};
+
+function dots(filled, total = 5) {
+  let html = "";
+  for (let i = 0; i < total; i++) {
+    html += `<span class="dot ${i < filled ? "on" : ""}"></span>`;
+  }
+  return html;
+}
+
+function renderModelInfo() {
+  const sel = $("model");
+  const m = MODELS_BY_NAME[sel.value];
+  const box = $("model-info");
+  if (!m) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = `
+    <div class="model-info-row">
+      <div class="model-info-meter">
+        <span class="meter-label">Speed</span>
+        <span class="meter-dots">${dots(m.speed)}</span>
+      </div>
+      <div class="model-info-meter">
+        <span class="meter-label">Quality</span>
+        <span class="meter-dots">${dots(m.quality)}</span>
+      </div>
+      <div class="model-info-stems">${m.stems} stems</div>
+    </div>
+    <div class="model-info-summary">${escapeHtml(m.summary)}</div>
+    <div class="model-info-desc">${escapeHtml(m.description)}</div>
+  `;
+}
+
 async function loadModels() {
   const data = await api("/api/models");
   const sel = $("model");
   sel.innerHTML = "";
+  MODELS_BY_NAME = {};
   for (const m of data.models) {
+    MODELS_BY_NAME[m.name] = m;
     const opt = document.createElement("option");
-    opt.value = m;
-    opt.textContent = m;
+    opt.value = m.name;
+    opt.textContent = m.name;
     sel.appendChild(opt);
   }
+  sel.addEventListener("change", renderModelInfo);
+  renderModelInfo();
 }
 
 function schedulePoll(jobId) {
